@@ -1,27 +1,140 @@
-# MediCareNg
+# MediCare Management UI
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.0.
+A web-based Hospital / Clinic Management System frontend built with **Angular 14**. The application provides role-based portals for an end-to-end clinic workflow — appointments, consultations, lab tests, pharmacy, billing and administration.
 
-## Development server
+> Repository: [vineesha-dev/medicare-management-ui](https://github.com/vineesha-dev/medicare-management-ui)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The system is organised around the following user roles, each with its own dedicated module:
 
-## Build
+- **Admin** — manage doctors, departments, staff, master data and overall system configuration.
+- **Receptionist** — patient registration, appointment booking, queue management and front-desk operations.
+- **Doctor** — view scheduled appointments, record consultations, prescribe medicines and request lab tests.
+- **Lab Technician** — view test requests, record results and share reports with the doctor / patient.
+- **Pharmacist** — view prescriptions, manage stock and dispense medicines.
+- **Auth** — login / signup with role-based redirection and route guards.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Additional capabilities include print-friendly bills & prescriptions, PDF export, search & pagination, toast notifications and confirmation dialogs.
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tech Stack
 
-## Running end-to-end tests
+- **Framework:** Angular 14
+- **Language:** TypeScript 4.7
+- **Styling:** Bootstrap 4.6, Font Awesome, SCSS
+- **Libraries:**
+  - `ngx-pagination` — pagination
+  - `ng2-search-filter` — list filtering
+  - `ngx-toastr` — toast notifications
+  - `sweetalert2` — confirmation / alert dialogs
+  - `ngx-print`, `jspdf` — printing & PDF export
+- **Testing:** Karma + Jasmine
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## Project Structure
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```
+src/
+  app/
+    admins/          # Admin portal components
+    auth/            # Login, signup, route guards
+    doctors/         # Doctor portal components
+    labs/            # Lab technician portal components
+    pharmacists/     # Pharmacy portal components
+    receptionists/   # Reception portal components
+    shared/          # Shared services, models, pipes, components
+    app-routing.module.ts
+    app.module.ts
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) **16.x** or higher
+- npm **8.x** or higher
+- Angular CLI 14 — install globally with:
+  ```bash
+  npm install -g @angular/cli@14
+  ```
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/vineesha-dev/medicare-management-ui.git
+cd medicare-management-ui
+
+# Install dependencies
+npm install
+```
+
+### Run Development Server
+
+```bash
+npm start
+# or
+ng serve
+```
+
+Open [http://localhost:4200/](http://localhost:4200/) in your browser. The app reloads automatically on source changes.
+
+### Build for Production
+
+```bash
+ng build
+```
+
+Build artifacts are emitted to the `dist/` folder.
+
+### Run Unit Tests
+
+```bash
+ng test
+```
+
+---
+
+## Backend API
+
+This is the **frontend only**. It expects a REST API for authentication, patients, appointments, lab tests, prescriptions and billing. Update the API base URL in the relevant service files (`src/app/shared/...`) to point to your backend before running.
+
+---
+
+## Scripts
+
+| Command         | Description                                      |
+| --------------- | ------------------------------------------------ |
+| `npm start`     | Run dev server on `http://localhost:4200`        |
+| `npm run build` | Production build into `dist/`                    |
+| `npm run watch` | Development build in watch mode                  |
+| `npm test`      | Run unit tests via Karma                         |
+
+---
+
+## Contributing
+
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feature/my-feature`)
+3. Commit your changes (`git commit -m 'Add my feature'`)
+4. Push to the branch (`git push origin feature/my-feature`)
+5. Open a Pull Request
+
+---
+
+## License
+
+This project is licensed under the **ISC License**.
+
+---
+
+## Author
+
+Maintained by [vineesha-dev](https://github.com/vineesha-dev).
